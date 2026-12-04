@@ -37,6 +37,7 @@ grantee  ── submit_milestone(grant_id, https://github.com/<repo>/pull/<n>)
                    accepted      → milestone amount credited to the grantee, next milestone opens
                    needs_changes → feedback + unmet criteria stored, attempt counted
                    rejected      → attempt counted; 3 attempts → milestone failed
+                                   a failed milestone is terminal: no further submissions, only reclaim
 funder   ── reclaim(grant_id)      after a failure or a missed deadline: refunds every open milestone
 anyone   ── withdraw()             pull-payment via gl.chain.Account(..).emit_transfer
 ```

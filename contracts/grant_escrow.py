@@ -353,6 +353,12 @@ class GrantEscrow(gl.contract.Contract):
         if i >= len(g.milestones):
             _fail(ERR_EXPECTED, "grant is complete")
         m = g.milestones[i]
+        if m.status != "open":
+            # A milestone that has used up its attempts is terminal: it stays
+            # "failed" at next_index until the funder reclaims. Without this
+            # guard a further submission could re-review a failed milestone and,
+            # on an accepting verdict, still release its funds.
+            _fail(ERR_EXPECTED, f"milestone is {m.status}, no further submissions")
         if _iso(_now()) > m.deadline:
             _fail(ERR_EXPECTED, "milestone deadline passed")
         repo, number = _parse_pr_url(pr_url)

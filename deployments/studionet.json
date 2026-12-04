@@ -1,12 +1,18 @@
 {
   "network": "studionet",
-  "contract": "0x959CaD9040a48760ba74ee8E401cdc6c7DAb847f",
-  "deploy_tx": "0x3a92455a11f8183a61de1edf86825b7082ea63c8203313fcb3ca09f27a10d5df",
+  "contract": "0x5f9382eCC8c08C222a4A2Ed322559727C5d9fa22",
+  "_steward_correction": {
+    "correction": "Redeploy of the steward-fixed source: submit_milestone now rejects any submission once the milestone is not open (failed/accepted), so a fourth attempt on a failed milestone cannot release funds. Funder reclaim path unchanged.",
+    "fix_commit_subject": "Make failed milestones terminal in submit_milestone (steward request)",
+    "regression_test": "tests/test_grant_escrow.py::test_failed_milestone_is_terminal_fourth_submit_pays_nothing (fails if the guard is removed)",
+    "supersedes_buggy_contract": "0x959CaD9040a48760ba74ee8E401cdc6c7DAb847f"
+  },
+  "deploy_tx": "0x8fb96e2ec47d24f1791a3e0d7320a94bcafec7210fc07e73c713b80d2fd85994",
   "funder": "0xde6F4E2EAD92BE954D5619E1C65B38d5F4E4B1Cc",
   "grantee": "0x8737748a8C24318c7A54641a8De8F787309308F9",
-  "create_grant_tx": "0x02dd1ee3b25a88085052a1350ec1d48fd266317256d709c094c5814cdb42063e",
+  "create_grant_tx": "0x953ed6e960e894d85e132aace4df0b54a5e46d17d6e48ae1bda510be6635a0c5",
   "grant_after_create": {
-    "created_at": "2026-11-27T07:55:42Z",
+    "created_at": "2026-12-04T06:01:14Z",
     "funder": "0xde6F4E2EAD92BE954D5619E1C65B38d5F4E4B1Cc",
     "grantee": "0x8737748a8C24318c7A54641a8De8F787309308F9",
     "grantee_github": "mutu-s",
@@ -18,7 +24,7 @@
           "Adds a public view method that returns the monthly SLA report for several services in a single call",
           "Adds direct-mode tests covering the new method, including an unknown service"
         ],
-        "deadline": "2026-12-11T07:55:42Z",
+        "deadline": "2026-12-18T06:01:14Z",
         "feedback": "",
         "pr": "",
         "score": 0,
@@ -30,7 +36,7 @@
         "criteria": [
           "Adds an escrowed monthly fee that is split between provider and customer according to credit_bps"
         ],
-        "deadline": "2027-01-11T07:55:42Z",
+        "deadline": "2027-01-18T06:01:14Z",
         "feedback": "",
         "pr": "",
         "score": 0,
@@ -47,57 +53,5 @@
     ],
     "title": "SLA Oracle: batch reports and fee escrow",
     "total": "8000000000000000000"
-  },
-  "submit_tx": "0x4bcc66352c36414984d3fd3e2196accd3ae5618b0a329cf473fdaf5dd488aa91",
-  "submit_pr": "https://github.com/Mutu-s/genlayer-sla-oracle/pull/1",
-  "submit_result": 1,
-  "grant_after_submit": {
-    "created_at": "2026-11-27T07:55:42Z",
-    "funder": "0xde6F4E2EAD92BE954D5619E1C65B38d5F4E4B1Cc",
-    "grantee": "0x8737748a8C24318c7A54641a8De8F787309308F9",
-    "grantee_github": "mutu-s",
-    "milestones": [
-      {
-        "amount": "5000000000000000000",
-        "attempts": 0,
-        "criteria": [
-          "Adds a public view method that returns the monthly SLA report for several services in a single call",
-          "Adds direct-mode tests covering the new method, including an unknown service"
-        ],
-        "deadline": "2026-12-11T07:55:42Z",
-        "feedback": "The PR satisfies both acceptance criteria with a new batched view and direct-mode tests covering the unknown-service case; the diff excerpt is truncated, so full verification of all claimed edge-case tests is not possible from the snippet alone.",
-        "pr": "https://github.com/mutu-s/genlayer-sla-oracle/pull/1",
-        "score": 95,
-        "status": "accepted"
-      },
-      {
-        "amount": "3000000000000000000",
-        "attempts": 0,
-        "criteria": [
-          "Adds an escrowed monthly fee that is split between provider and customer according to credit_bps"
-        ],
-        "deadline": "2027-01-11T07:55:42Z",
-        "feedback": "",
-        "pr": "",
-        "score": 0,
-        "status": "open"
-      }
-    ],
-    "next_index": 1,
-    "reclaimed": "0",
-    "released": "5000000000000000000",
-    "repo": "mutu-s/genlayer-sla-oracle",
-    "require_ci": false,
-    "reviewers": [
-      "mutu-s"
-    ],
-    "title": "SLA Oracle: batch reports and fee escrow",
-    "total": "8000000000000000000"
-  },
-  "grantee_claimable": "5000000000000000000",
-  "withdraw_tx": "0x2951440e5ef4e63cc7d7622b1782c3c0609374f0fa7d2ecbbcde6e52549e653a",
-  "withdraw_status": "FINALIZED",
-  "grantee_balance_delta": "5199785473750229058",
-  "contract_balance_delta": "-5000000000000000000",
-  "grantee_claimable_after": "0"
+  }
 }

@@ -201,6 +201,46 @@ def test_partial_work_needs_changes_then_fails_then_refund(direct_deploy, direct
     assert c.get_stats()["escrowed"] == "0"
 
 
+def test_failed_milestone_is_terminal_fourth_submit_pays_nothing(direct_deploy, direct_vm, direct_owner, direct_alice):
+    """Steward fix: after MAX_ATTEMPTS failed reviews the milestone is terminal.
+
+    A fourth submission — even one whose review would otherwise be accepted —
+    must be rejected and release no funds, while the funder's reclaim still
+    refunds this and every later milestone.
+    """
+    c, _ = setup(direct_deploy, direct_vm, direct_owner, direct_alice)
+    for n in range(3):
+        direct_vm.clear_mocks()
+        gh(direct_vm, number=20 + n)
+        review(direct_vm, met=(True, False), score=60, summary="Tests missing.")
+        assert submit(c, direct_vm, direct_alice, f"https://github.com/acme/widget/pull/{20 + n}") == "needs_changes"
+    m = c.get_grant(0)["milestones"][0]
+    assert m["status"] == "failed" and m["attempts"] == 3
+
+    # Fourth submission with a fully-passing review: must not pay.
+    direct_vm.clear_mocks()
+    gh(direct_vm, number=23)
+    review(direct_vm, met=(True, True), score=95, summary="Now complete.")
+    with direct_vm.prank(direct_alice):
+        with direct_vm.expect_revert("no further submissions"):
+            c.submit_milestone(0, "https://github.com/acme/widget/pull/23")
+
+    g = c.get_grant(0)
+    assert g["released"] == "0"                       # nothing released
+    assert g["next_index"] == 0                       # still on the failed milestone
+    assert g["milestones"][0]["status"] == "failed"   # unchanged
+    assert g["milestones"][0]["attempts"] == 3        # the blocked try cost no attempt
+    assert c.get_claimable(hexaddr(direct_alice)) == "0"
+    assert c.get_stats()["escrowed"] == str(150 * GEN)  # full escrow intact
+
+    # Reclaim path preserved: funder gets this and every later milestone back.
+    c.reclaim(0)
+    g = c.get_grant(0)
+    assert g["reclaimed"] == str(150 * GEN)
+    assert c.get_claimable(hexaddr(direct_owner)) == str(150 * GEN)
+    assert c.get_stats()["escrowed"] == "0"
+
+
 def test_all_met_but_low_score_is_not_accepted(direct_deploy, direct_vm, direct_owner, direct_alice):
     c, _ = setup(direct_deploy, direct_vm, direct_owner, direct_alice)
     gh(direct_vm); review(direct_vm, met=(True, True), score=55)
